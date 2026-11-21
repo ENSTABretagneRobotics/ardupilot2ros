@@ -11,7 +11,7 @@ cmd_vel:
                                                 0,  0,  0,  0,  0,  0,  0,  0,  1]
 imu:
   topic: "/imu/data"
-  # NWU to ENU
+  # NWU to ENU. Warning: please check https://github.com/ENSTABretagneRobotics/ardupilot2ros/issues/3.
   angular_velocity_transform_matrix: [  1,  0,  0,  0,
                                         0,  1,  0,  0,
                                         0,  0,  1,  0,

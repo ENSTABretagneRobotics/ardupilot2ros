@@ -28,6 +28,7 @@ cp src/ardupilot2ros/other/eeprom.bin .
 cd ~/catkin_ws
 mkdir -p ~/.ros/log
 # Check parameters in MAVLinkDevice0.txt, warthog_cpr_sim.yaml and warthog_cpr_sim.launch if needed (all the IP addresses in these files should correspond to the computer where ardurover is running).
+# Warning: please check https://github.com/ENSTABretagneRobotics/ardupilot2ros/issues/3.
 cp src/ardupilot2ros/other/MAVLinkDevice0.txt ~/.ros/
 source devel/setup.bash
 roslaunch ardupilot2ros warthog_cpr_sim.launch
