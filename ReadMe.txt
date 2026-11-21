@@ -18,9 +18,9 @@ roslaunch warthog_gazebo empty_world.launch
 
 # Second terminal
 cd ~/catkin_ws
-wget http://firmware.ardupilot.org/Rover/latest/SITL_x86_64_linux_gnu/ardurover
+wget https://firmware.ardupilot.org/Rover/stable-4.1.0/SITL_x86_64_linux_gnu/ardurover
 chmod +x ./ardurover
-# Copy the provided eeprom.bin in the current folder (contains the default https://github.com/ArduPilot/ardupilot/blob/master/Tools/autotest/default_params/rover.parm and the specific params from ardupilot2ros.param, note that you need to restart ardurover if you change those parameters from Mission Planner, tested with ArduRover V4.1.0-dev (833f4945)).
+# Copy the provided eeprom.bin in the current folder (contains the default https://github.com/ArduPilot/ardupilot/blob/Rover-4.1/Tools/autotest/default_params/rover.parm and the specific params from ardupilot2ros.param, note that you need to restart ardurover if you change those parameters from Mission Planner, tested with ArduRover V4.1.0-dev (833f4945), see also https://github.com/ENSTABretagneRobotics/ardupilot2ros/issues/2).
 cp src/ardupilot2ros/other/eeprom.bin .
 ./ardurover --home 48.418079,-4.473487,88,0 --model rover --speedup 1
 
