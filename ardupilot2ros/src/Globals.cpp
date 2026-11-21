@@ -116,6 +116,7 @@ int opencvguiimgheight[MAX_NB_OPENCVGUI];
 int opencvguiperiod = 0;
 int ExitOnErrorCount = 0;
 int AutoResumeMissionMode = 0;
+BOOL bDisablelogstate = FALSE;
 BOOL bDisablelognav = FALSE;
 BOOL bStdOutDetailedInfo = FALSE;
 BOOL bCommandPrompt = FALSE;
@@ -124,6 +125,12 @@ BOOL bDetachCommandsThread = FALSE;
 int WaitForGNSSLevel = 0;
 int WaitForGNSSTimeout = 0;
 BOOL bSetEnvOriginFromGNSS = FALSE;
+BOOL bDisableExternalVisualLocalization = FALSE;
+BOOL bDisableWall = FALSE;
+BOOL bDisableBall = FALSE;
+BOOL bDisablePinger = FALSE;
+BOOL bDisableExternalProgramTrigger = FALSE;
+BOOL bDisableFollowMe = FALSE;
 #pragma endregion
 #pragma region Interfaces parameters
 BOOL bMAVLinkInterface = FALSE;
@@ -143,6 +150,7 @@ int MAVLinkInterface_overridechan = 0;
 BOOL MAVLinkInterface_bDefaultDisablePWMOverride = FALSE;
 int MAVLinkInterface_forceoverrideinputschan = 0;
 BOOL MAVLinkInterface_bDefaultForceOverrideInputs = FALSE;
+BOOL MAVLinkInterface_bDisabletlog = FALSE;
 BOOL bNMEAInterface = FALSE;
 char szNMEAInterfacePath[MAX_BUF_LEN];
 int NMEAInterfaceBaudRate = 0;
@@ -272,6 +280,8 @@ double min_distance_around_full_speed = 0;
 double amplitude_avoid = 0;
 double etalement_avoid = 0;
 BOOL bLat_avoid = FALSE;
+BOOL bEnableFluxMotorboat = FALSE;
+BOOL bEnableBackwardsMotorboat = FALSE;
 int controllerperiod = 0;
 #pragma endregion
 #pragma region Observer parameters
@@ -335,6 +345,7 @@ alphas = 0, omegas = 0;
 double outliers_ratio = 0;
 BOOL bNoSimGNSSInsideObstacles = FALSE;
 BOOL bRawSimStateInMAVLinkInterface = FALSE;
+BOOL bDisablelogsimu = FALSE;
 int simulatorperiod = 0;
 #pragma endregion
 
@@ -350,7 +361,7 @@ box box_env;
 COORDSYSTEM csMap;
 
 // Simulator variables.
-double x_sim = 0, y_sim = 0, z_sim = 0, phi_sim = 0, theta_sim = 0, psi_sim = 0, vrx_sim = 0, vry_sim = 0, vrz_sim = 0, omegax_sim = 0, omegay_sim = 0, omegaz_sim = 0;
+double x_sim = 0, y_sim = 0, z_sim = 0, phi_sim = 0, theta_sim = 0, psi_sim = 0, vrx_sim = 0, vry_sim = 0, vrz_sim = 0, vx_sim = 0, vy_sim = 0, vz_sim = 0, omegax_sim = 0, omegay_sim = 0, omegaz_sim = 0;
 double alpha_sim = 0, d_sim = 0;
 
 // SonarAltitudeEstimation variables.
@@ -403,6 +414,7 @@ int bLat_wall = 0;
 int bBrake_wall = 0;
 int procid_wall = 0;
 double u_wall = 0;
+double d_wall = 0, psi_wall = 0;
 
 // Ball variables.
 BOOL bBallTrackingControl[MAX_NB_BALL];
@@ -840,7 +852,6 @@ BOOL bForceSailCalibration = FALSE;
 BOOL bDisableAllAlarms = FALSE;
 BOOL bForceOverrideInputs = FALSE;
 BOOL bDisableRollWindCorrectionSailboat = FALSE;
-BOOL bEnableBackwardsMotorboat = FALSE;
 BOOL bExit = FALSE;
 int ExitCode = EXIT_FAILURE;
 BOOL bWaiting = FALSE;
@@ -879,14 +890,5 @@ char keys[NB_CONFIGURABLE_KEYS];
 
 FILE* missionfile = NULL;
 
-FILE* logsimufile = NULL;
-char logsimufilename[MAX_BUF_LEN];
-
-FILE* logstatefile = NULL;
-char logstatefilename[MAX_BUF_LEN];
-
 FILE* logmissionfile = NULL;
 char logmissionfilename[MAX_BUF_LEN];
-
-FILE* tlogfile = NULL;
-char tlogfilename[MAX_BUF_LEN];

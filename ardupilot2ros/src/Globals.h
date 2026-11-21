@@ -357,6 +357,7 @@ extern int opencvguiimgheight[MAX_NB_OPENCVGUI];
 extern int opencvguiperiod;
 extern int ExitOnErrorCount;
 extern int AutoResumeMissionMode;
+extern BOOL bDisablelogstate;
 extern BOOL bDisablelognav;
 extern BOOL bStdOutDetailedInfo;
 extern BOOL bCommandPrompt;
@@ -365,6 +366,12 @@ extern BOOL bDetachCommandsThread;
 extern int WaitForGNSSLevel;
 extern int WaitForGNSSTimeout;
 extern BOOL bSetEnvOriginFromGNSS;
+extern BOOL bDisableExternalVisualLocalization;
+extern BOOL bDisableWall;
+extern BOOL bDisableBall;
+extern BOOL bDisablePinger;
+extern BOOL bDisableExternalProgramTrigger;
+extern BOOL bDisableFollowMe;
 #pragma endregion
 #pragma region Interfaces parameters
 extern BOOL bMAVLinkInterface;
@@ -384,6 +391,7 @@ extern int MAVLinkInterface_overridechan;
 extern BOOL MAVLinkInterface_bDefaultDisablePWMOverride;
 extern int MAVLinkInterface_forceoverrideinputschan;
 extern BOOL MAVLinkInterface_bDefaultForceOverrideInputs;
+extern BOOL MAVLinkInterface_bDisabletlog;
 extern BOOL bNMEAInterface;
 extern char szNMEAInterfacePath[MAX_BUF_LEN];
 extern int NMEAInterfaceBaudRate;
@@ -513,6 +521,8 @@ extern double min_distance_around_full_speed;
 extern double amplitude_avoid;
 extern double etalement_avoid;
 extern BOOL bLat_avoid;
+extern BOOL bEnableFluxMotorboat;
+extern BOOL bEnableBackwardsMotorboat;
 extern int controllerperiod;
 #pragma endregion
 #pragma region Observer parameters
@@ -576,6 +586,7 @@ alphas, omegas;
 extern double outliers_ratio;
 extern BOOL bNoSimGNSSInsideObstacles;
 extern BOOL bRawSimStateInMAVLinkInterface;
+extern BOOL bDisablelogsimu;
 extern int simulatorperiod;
 #pragma endregion
 
@@ -591,7 +602,7 @@ extern box box_env;
 extern COORDSYSTEM csMap;
 
 // Simulator variables.
-extern double x_sim, y_sim, z_sim, phi_sim, theta_sim, psi_sim, vrx_sim, vry_sim, vrz_sim, omegax_sim, omegay_sim, omegaz_sim;
+extern double x_sim, y_sim, z_sim, phi_sim, theta_sim, psi_sim, vrx_sim, vry_sim, vrz_sim, vx_sim, vy_sim, vz_sim, omegax_sim, omegay_sim, omegaz_sim;
 extern double alpha_sim, d_sim;
 
 // SonarAltitudeEstimation variables.
@@ -644,6 +655,7 @@ extern int bLat_wall;
 extern int bBrake_wall;
 extern int procid_wall;
 extern double u_wall;
+extern double d_wall, psi_wall;
 
 // Ball variables.
 extern BOOL bBallTrackingControl[MAX_NB_BALL];
@@ -1072,7 +1084,6 @@ extern BOOL bForceSailCalibration;
 extern BOOL bDisableAllAlarms;
 extern BOOL bForceOverrideInputs;
 extern BOOL bDisableRollWindCorrectionSailboat;
-extern BOOL bEnableBackwardsMotorboat;
 extern BOOL bExit;
 extern int ExitCode;
 extern BOOL bWaiting;
@@ -1111,17 +1122,8 @@ extern char keys[NB_CONFIGURABLE_KEYS];
 
 extern FILE* missionfile;
 
-extern FILE* logsimufile;
-extern char logsimufilename[MAX_BUF_LEN];
-
-extern FILE* logstatefile;
-extern char logstatefilename[MAX_BUF_LEN];
-
 extern FILE* logmissionfile;
 extern char logmissionfilename[MAX_BUF_LEN];
-
-extern FILE* tlogfile;
-extern char tlogfilename[MAX_BUF_LEN];
 
 inline int GetGNSSlevel(void)
 {
